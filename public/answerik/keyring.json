@@ -1,9 +1,9 @@
 {
   "format": "omluno-keyring/1",
   "product": "answerik",
-  "version": 1,
-  "issued": "2026-12-14T06:11:39Z",
-  "expires": "2027-06-14T06:11:39Z",
+  "version": 2,
+  "issued": "2026-12-14T07:14:47Z",
+  "expires": "2027-06-14T07:14:47Z",
   "root": "sha256:96e913a085a3453ef3feb921ced2d92c9c6d02e888ad55abca13ba33fae2ac63",
   "keys": [
     {
