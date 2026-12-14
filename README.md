@@ -2,8 +2,6 @@
 
 The public signing keys Omluno's releases are checked against, served at **https://keys.omluno.com**.
 
-> **The files here are example data for now.** No server trusts these keys and they sign nothing real.
-
 | File | What it is |
 |---|---|
 | [`answerik/keyring.json`](public/answerik/keyring.json) | The keys that may sign Answerik releases: who, for which channel (`prod` for production releases, `dev` for development releases), and keys no longer trusted |
@@ -28,7 +26,7 @@ curl -sO https://keys.omluno.com/answerik/root.pub
 openssl dgst -sha256 -verify root.pub -signature <(base64 -d keyring.json.sig) keyring.json
 ```
 
-Root key fingerprint (SHA-256 of its public key, DER): `9ceb8489a90669489164a971211ef990d4650c932084df636fdee43fe6cbb5a9`
+Root key fingerprint (SHA-256 of its public key, DER): `96e913a085a3453ef3feb921ced2d92c9c6d02e888ad55abca13ba33fae2ac63`
 
 ## Changes
 

@@ -1,48 +1,32 @@
 {
   "format": "omluno-keyring/1",
   "product": "answerik",
-  "example": "EXAMPLE DATA: these keys sign nothing real and no server trusts them",
-  "version": 3,
-  "issued": "2026-12-20T10:00:00Z",
-  "expires": "2027-06-20T10:00:00Z",
-  "root": "sha256:9ceb8489a90669489164a971211ef990d4650c932084df636fdee43fe6cbb5a9",
+  "version": 1,
+  "issued": "2026-12-14T06:11:39Z",
+  "expires": "2027-06-14T06:11:39Z",
+  "root": "sha256:96e913a085a3453ef3feb921ced2d92c9c6d02e888ad55abca13ba33fae2ac63",
   "keys": [
     {
-      "id": "sha256:f1a257a97b1768955283e41b7fb94c5cc83eeeac7704a9155843c4a0ed87531e",
-      "name": "Jay",
+      "id": "sha256:f903710a260eeeb76e415e17eccfdca6293236cafd841521ca75ee8d427606f6",
+      "name": "jay",
       "channels": [
         "prod",
         "dev"
       ],
-      "added": "2026-11-18T09:12:00Z",
-      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcsTMM508RrmMoBMFtrxqZQFjKctz\nva4WzbeuL41pS+i1leIBNA9CcpOWK7Y27Dcg/mnpK/tlf3Gm2hPcA7PJIQ==\n-----END PUBLIC KEY-----\n"
+      "added": "2026-12-14T06:11:39Z",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEa1vEaG/C0e6iPBppp14H7QcxZ1Mf\npoCl7PPMaDMz0zbKJATK/ir1rR2c9yd35OCfDtfofPKZmhjDzCn0JCttMg==\n-----END PUBLIC KEY-----\n"
     },
     {
-      "id": "sha256:9d266352275d3aab51da81a3da5a153288b3b9491409c429311a60968329553a",
-      "name": "Second team member",
+      "id": "sha256:9a79177ef567acf24ec089a6523d306e21b2bf7069fc13d5d5c9672796415f4e",
+      "name": "Release console (development)",
       "channels": [
         "dev"
       ],
-      "added": "2026-12-20T09:58:00Z",
-      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzDGs+4oCPazk5wkRnEykDwwtMrvj\n6oHtsHU67LYMljxFXZmIlLlCjHutRiQu8FTe6zYJk3Ii5kA7nlFXOZMXVA==\n-----END PUBLIC KEY-----\n"
-    },
-    {
-      "id": "sha256:97f1427876850d4c88f985a8b70817ff312ec269269bd631e4c702153342d700",
-      "name": "Release console (test releases)",
-      "channels": [
-        "dev"
-      ],
-      "added": "2026-11-18T09:12:00Z",
-      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENM6RNdyqjH8pgYXTE8x9piZgcR8w\n5rvAUl8mFfNMRO5w//tfWhMMpDd7D4LB+SKpJlmpecXQiJ7BNXRwOKTD+w==\n-----END PUBLIC KEY-----\n"
+      "added": "2026-12-14T06:11:39Z",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnH8G5Fp8k5tfqyCzSDrkQBTU6CNK\n7nlk/kF47+GQJMfpPv/ZaO5lDUizvi7YMkmIeQ4tapgDchvbHdbuLkHdlQ==\n-----END PUBLIC KEY-----\n"
     }
   ],
-  "removed": [
-    {
-      "id": "sha256:c89024e1a787cb9ca8f5cafd993dec84a2c6161659f92a0d8cd74063893ab274",
-      "name": "Old release key",
-      "removed": "2026-12-20T09:55:00Z"
-    }
-  ],
+  "removed": [],
   "require": {
     "prod": 1,
     "dev": 1
