@@ -2,6 +2,8 @@
   // keys.omluno.com: the files in public/ served as they are (no code); _headers and _redirects apply
   "name": "keyring",
   "compatibility_date": "2026-12-01",
+  // the page at / is README.md, rendered on every deploy (no dependencies)
+  "build": { "command": "node scripts/build-index.mjs" },
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
