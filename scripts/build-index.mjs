@@ -1,5 +1,7 @@
-// Builds public/index.html from README.md on every deploy (wrangler.jsonc → build), so the page is always the README.
-// No dependencies: it renders the Markdown this README uses (headings, paragraphs, quotes, tables, code, lists).
+// Builds public/index.html from README.md on every deploy (wrangler.jsonc → build), so the page is always the README,
+// looking as it does on GitHub: rendered by GitHub's own Markdown API and styled with github-markdown-css 5.9.0
+// (MIT, public/github-markdown.css, license in scripts/). If GitHub can't be reached during a build, the small
+// renderer below is used instead, so a deploy never fails because of it.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,48 +68,47 @@ export function render(md) {
   return { title, body: out.join('\n') };
 }
 
-const { title, body } = render(readFileSync(new URL('../README.md', import.meta.url), 'utf8'));
+
+const md = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+const title = /^#\s+(.+)$/m.exec(md)?.[1] ?? 'Keyring';
+let body;
+try {
+  const r = await fetch('https://api.github.com/markdown', {
+    method: 'POST',
+    headers: { accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'omluno-keyring-build' },
+    body: JSON.stringify({ text: md, mode: 'gfm', context: 'omluno/keyring' }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+  body = await r.text();
+  console.log('README rendered by GitHub');
+} catch (e) {
+  body = render(md).body;
+  console.warn(`GitHub's renderer not reached (${e.message}): the simple renderer was used`);
+}
+// links to the served files: the repository's public/x is this site's /x
+body = body.replace(/href="(?:https:\/\/github\.com\/omluno\/keyring\/blob\/main\/)?public\//g, 'href="/');
+
 writeFileSync(new URL('../public/index.html', import.meta.url), `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="The public signing keys Omluno's releases are checked against.">
+<link rel="stylesheet" href="/github-markdown.css">
 <style>
-:root { --bg: #f8fafc; --card: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --accent: #2563eb; --code: #f1f5f9; --quote: #eff6ff; --quote-line: #bfdbfe; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0b1220; --card: #111a2e; --fg: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --accent: #60a5fa; --code: #0f172a; --quote: #0f1f3d; --quote-line: #1e3a8a; color-scheme: dark; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 820px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left)) 64px; }
-article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px clamp(18px, 4vw, 40px); }
-h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
-h2 { font-size: 20px; margin: 32px 0 10px; }
-p, li { color: var(--muted); }
-strong { color: var(--fg); }
-a { color: var(--accent); }
-code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
-pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
-pre code { background: none; padding: 0; overflow-wrap: normal; }
-blockquote { margin: 16px 0; background: var(--quote); border-left: 4px solid var(--quote-line); border-radius: 8px; padding: 2px 16px; }
-blockquote p { color: var(--fg); }
-.table { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-th { font-weight: 600; color: var(--fg); }
-td { color: var(--muted); }
-td:first-child { white-space: nowrap; }
-@media (max-width: 600px) { thead { display: none; } tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } td { display: block; border: 0; padding: 2px 0; } td:first-child { white-space: normal; margin-bottom: 4px; } }
-footer { margin-top: 20px; font-size: 14px; color: var(--muted); text-align: center; }
+body { margin: 0; background: #ffffff; }
+@media (prefers-color-scheme: dark) { body { background: #0d1117; } }
+.markdown-body { box-sizing: border-box; min-width: 200px; max-width: 980px; margin: 0 auto; padding: 45px; }
+@media (max-width: 767px) { .markdown-body { padding: 15px; } }
 </style>
 </head>
 <body>
-<main>
-<article>
+<article class="markdown-body">
 ${body}
 </article>
-<footer><a href="https://github.com/omluno/keyring">github.com/omluno/keyring</a></footer>
-</main>
 </body>
 </html>
 `);
