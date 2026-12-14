@@ -6,7 +6,7 @@ The public signing keys Omluno's releases are checked against, served at **https
 
 | File | What it is |
 |---|---|
-| [`answerik/keyring.json`](public/answerik/keyring.json) | The keys that may sign Answerik releases: who, for which channel (`release` for production, `dev` for test releases), and keys no longer trusted |
+| [`answerik/keyring.json`](public/answerik/keyring.json) | The keys that may sign Answerik releases: who, for which channel (`prod` for production releases, `dev` for development releases), and keys no longer trusted |
 | [`answerik/keyring.json.sig`](public/answerik/keyring.json.sig) | The root key's signature over the exact bytes of `keyring.json` (ECDSA P-256 over SHA-256, base64) |
 | [`answerik/root.pub`](public/answerik/root.pub) | The root key's public half. It only ever signs the keyring, never a release |
 

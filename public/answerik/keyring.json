@@ -11,7 +11,7 @@
       "id": "sha256:f1a257a97b1768955283e41b7fb94c5cc83eeeac7704a9155843c4a0ed87531e",
       "name": "Jay",
       "channels": [
-        "release",
+        "prod",
         "dev"
       ],
       "added": "2026-11-18T09:12:00Z",
@@ -44,7 +44,7 @@
     }
   ],
   "require": {
-    "release": 1,
+    "prod": 1,
     "dev": 1
   }
 }
