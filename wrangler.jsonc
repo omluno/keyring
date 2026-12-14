@@ -1,0 +1,9 @@
+{
+  // keys.omluno.com: the files in public/ served as they are (no code); _headers and _redirects apply
+  "name": "keyring",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

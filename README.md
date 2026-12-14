@@ -6,9 +6,9 @@ The public signing keys Omluno's releases are checked against, served at **https
 
 | File | What it is |
 |---|---|
-| [`answerik/keyring.json`](answerik/keyring.json) | The keys that may sign Answerik releases: who, for which channel (`release` for production, `dev` for test releases), and keys no longer trusted |
-| [`answerik/keyring.json.sig`](answerik/keyring.json.sig) | The root key's signature over the exact bytes of `keyring.json` (ECDSA P-256 over SHA-256, base64) |
-| [`answerik/root.pub`](answerik/root.pub) | The root key's public half. It only ever signs the keyring, never a release |
+| [`answerik/keyring.json`](public/answerik/keyring.json) | The keys that may sign Answerik releases: who, for which channel (`release` for production, `dev` for test releases), and keys no longer trusted |
+| [`answerik/keyring.json.sig`](public/answerik/keyring.json.sig) | The root key's signature over the exact bytes of `keyring.json` (ECDSA P-256 over SHA-256, base64) |
+| [`answerik/root.pub`](public/answerik/root.pub) | The root key's public half. It only ever signs the keyring, never a release |
 
 ## How a server uses it
 
@@ -33,3 +33,7 @@ Root key fingerprint (SHA-256 of its public key, DER): `9ceb8489a90669489164a971
 ## Changes
 
 Every change to the list is a commit in this repository, with a higher `version` in `keyring.json`.
+
+## Layout
+
+`public/` is exactly what keys.omluno.com serves (a Cloudflare Worker with static files, `wrangler.jsonc`); everything else in this repository is not served.
